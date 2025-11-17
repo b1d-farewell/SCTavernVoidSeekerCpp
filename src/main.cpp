@@ -3,6 +3,7 @@
 #include "imgui_impl_dx11.h"
 #include "card_logic.h"
 #include "overlay_window.h"
+#include "logger.h"
 #include <d3d11.h>
 #include <tchar.h>
 
@@ -22,6 +23,10 @@ LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 // Main function
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
+    // Initialize logger
+    Logger::Initialize("debug.log");
+    Logger::Log("程序启动");
+    
     // Create window class
     WNDCLASSEXW wc = { sizeof(wc), CS_CLASSDC, WndProc, 0L, 0L, GetModuleHandle(nullptr), nullptr, nullptr, nullptr, nullptr, L"Zeratul Card Helper", nullptr };
     ::RegisterClassExW(&wc);
@@ -120,6 +125,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     CleanupDeviceD3D();
     ::DestroyWindow(hwnd);
     ::UnregisterClassW(wc.lpszClassName, wc.hInstance);
+    
+    Logger::Log("程序退出");
+    Logger::Close();
     
     return 0;
 }

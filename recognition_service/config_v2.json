@@ -1,0 +1,183 @@
+{
+  "scenes": {
+    "hero_selection": {
+      "description": "角色挑选阶段",
+      "enabled": true,
+      "templates": [
+        {
+          "name": "base-pack-icon",
+          "file": "templates/tavern/base-pack.png",
+          "weight": 1.0,
+          "min_confidence": 0.7,
+          "description": "基础包图标"
+        }
+      ],
+      "decision_rules": {
+        "min_weighted_score": 0.7,
+        "fallback_groups": []
+      }
+    },
+    "tavern_prepare": {
+      "description": "星际酒馆-准备阶段",
+      "enabled": true,
+      "templates": [
+        {
+          "name": "scores-icon",
+          "file": "templates/tavern/scores-icon.png",
+          "weight": 1.0,
+          "min_confidence": 0.8,
+          "description": "战力图标"
+        }
+      ],
+      "decision_rules": {
+        "min_weighted_score": 0.8,
+        "fallback_groups": []
+      }
+    },
+    "tavern_battle": {
+      "description": "星际酒馆-战斗阶段",
+      "enabled": true,
+      "templates": [
+        {
+          "name": "toolbar-camera",
+          "file": "templates/tavern/toolbar-camera.png",
+          "weight": 1.0,
+          "min_confidence": 0.8,
+          "description": "工具栏摄像机图标"
+        }
+      ],
+      "decision_rules": {
+        "min_weighted_score": 0.8,
+        "fallback_groups": []
+      }
+    }
+  },
+  
+  "states": {
+    "selected_hero": {
+      "description": "识别选定的角色",
+      "applicable_scenes": ["hero_selection", "tavern_prepare", "tavern_battle"],
+      "heroes": {
+        "zeratul": {
+          "display_name": "泽拉图",
+          "scenes": {
+            "hero_selection": {
+              "templates": [
+                {
+                  "file": "templates/heroes/zeratul-avatar-rect.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "英雄选择阶段-圆形边框泽拉图头像"
+                }
+              ]
+            },
+            "tavern_prepare": {
+              "templates": [
+                {
+                  "file": "templates/heroes/zeratul-avatar-circle.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "准备阶段-圆形边框泽拉图头像"
+                }
+              ]
+            },
+            "tavern_battle": {
+              "templates": [
+                {
+                  "file": "templates/heroes/zeratul-avatar-rect.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "战斗阶段-圆形边框泽拉图头像"
+                }
+              ]
+            }
+          }
+        },
+        "artanis": {
+          "display_name": "阿塔尼斯",
+          "scenes": {
+            "hero_selection": {
+              "templates": [
+                {
+                  "file": "templates/heroes/hero_selection/artanis-icon.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "英雄选择阶段-阿塔尼斯头像"
+                }
+              ]
+            },
+            "tavern_prepare": {
+              "templates": [
+                {
+                  "file": "templates/heroes/tavern_prepare/artanis-icon.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "准备阶段-阿塔尼斯头像"
+                }
+              ]
+            },
+            "tavern_battle": {
+              "templates": [
+                {
+                  "file": "templates/heroes/tavern_battle/artanis-icon.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "战斗阶段-阿塔尼斯头像"
+                }
+              ]
+            }
+          }
+        },
+        "zagara": {
+          "display_name": "扎加拉",
+          "scenes": {
+            "hero_selection": {
+              "templates": [
+                {
+                  "file": "templates/heroes/hero_selection/zagara-icon.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "英雄选择阶段-扎加拉头像"
+                }
+              ]
+            },
+            "tavern_prepare": {
+              "templates": [
+                {
+                  "file": "templates/heroes/tavern_prepare/zagara-icon.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "准备阶段-扎加拉头像"
+                }
+              ]
+            },
+            "tavern_battle": {
+              "templates": [
+                {
+                  "file": "templates/heroes/tavern_battle/zagara-icon.png",
+                  "weight": 1.0,
+                  "min_confidence": 0.75,
+                  "description": "战斗阶段-扎加拉头像"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "decision_rules": {
+        "min_confidence": 0.7
+      }
+    }
+  },
+  
+  "matching_params": {
+    "method": "TM_CCOEFF_NORMED",
+    "use_multi_scale": false,
+    "scale_steps": [1.0],
+    "preprocessing": {
+      "convert_grayscale": true,
+      "histogram_equalization": false
+    }
+  }
+}
+

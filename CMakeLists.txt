@@ -27,6 +27,11 @@ set(SOURCES
     src/card_logic.cpp
     src/card_loader.cpp
     src/overlay_window.cpp
+    src/screen_capture.cpp
+    src/card_recognizer.cpp
+    src/game_detector.cpp
+    src/recognition_client.cpp
+    src/logger.cpp
 )
 
 add_executable(${PROJECT_NAME} WIN32 ${SOURCES} ${IMGUI_SOURCES})
@@ -44,6 +49,8 @@ target_link_libraries(${PROJECT_NAME}
     d3d11.lib
     dxgi.lib
     d3dcompiler.lib
+    gdiplus.lib
+    winhttp.lib
 )
 
 # 设置输出目录

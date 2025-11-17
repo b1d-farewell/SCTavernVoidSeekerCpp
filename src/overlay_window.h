@@ -1,6 +1,10 @@
 #pragma once
 #include "imgui.h"
 #include "card_logic.h"
+#include "screen_capture.h"
+#include "card_recognizer.h"
+#include "game_detector.h"
+#include "recognition_client.h"
 #include <string>
 #include <vector>
 
@@ -15,6 +19,7 @@ public:
     float GetOpacity() const { return opacity_; }
 
 private:
+    void RenderGameDetectionPanel();
     void RenderPackSelection(CardGame& game);
     void RenderGuessPanel(CardGame& game);
     void RenderHistoryTable(CardGame& game);
@@ -37,4 +42,23 @@ private:
     // Pack toggles
     bool packCore_;
     bool pack1_, pack2_, pack3_, pack4_, pack5_, pack6_, pack7_, pack8_;
+    
+    // Game detection
+    GameDetector gameDetector_;
+    RecognitionClient recognitionClient_;
+    
+    // Auto recognition
+    void RenderAutoRecognitionPanel(CardGame& game);
+    bool autoRecognitionEnabled_;
+    bool autoDetectTavern_;
+    ScreenCapture screenCapture_;
+    CardRecognizer cardRecognizer_;
+    ScreenRegion recognitionRegion_;
+    
+    // Manual detection
+    void PerformManualDetection();
+    ImageData CaptureGameWindow();
+    
+    // Status display
+    std::string statusMessage_;
 };
