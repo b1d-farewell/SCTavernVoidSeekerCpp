@@ -1,0 +1,177 @@
+# ======================
+# C++ / CMake Build
+# ======================
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Visual Studio / MSVC
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+ipch/
+x64/
+x86/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# Compiled Object files
+*.o
+*.obj
+*.ko
+*.elf
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Compiled Static libraries
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# ======================
+# Third-party libraries
+# ======================
+# ImGui (if cloned, keep only reference)
+imgui/
+3rdparty/
+ref/
+
+# nlohmann/json (keep only what's needed)
+3rdparty/json/.git/
+3rdparty/json/docs/
+3rdparty/json/tests/
+3rdparty/json/tools/
+3rdparty/json/cmake/
+3rdparty/json/benchmarks/
+
+# External dependencies
+external/
+!external/.gitkeep
+
+# ======================
+# Node.js / Electron (legacy)
+# ======================
+node_modules/
+package-lock.json
+yarn.lock
+dist/
+dist-electron/
+out/
+
+# ======================
+# Editor & IDE
+# ======================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# ======================
+# OS Generated
+# ======================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ======================
+# Logs & Temporary
+# ======================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ======================
+# Environment & Config
+# ======================
+.env
+.env.local
+.env.*.local
+
+# User-specific config
+config/user-*.json
+
+# ======================
+# Templates & Assets
+# ======================
+templates/*.png
+templates/*.jpg
+!templates/README.md
+
+# ======================
+# Documentation (generated)
+# ======================
+html/
+latex/
+doxygen_output/
+
+# ======================
+# Testing & Coverage
+# ======================
+*.gcda
+*.gcno
+*.gcov
+coverage/
+*.profdata
+*.profraw
+
+# ======================
+# Backup files
+# ======================
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*.swp
+*.tmp
+
+# ======================
+# Archives
+# ======================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
